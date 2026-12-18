@@ -21,10 +21,25 @@
   },
   "participants": [
     [
-      "P-01",
-      "Por completar",
-      "Responsable del proyecto",
-      "Completar con integrante real y responsabilidades."
+      "1",
+      "Administrador",
+      "admin@sgair08.local",
+      "Administrador",
+      "Administración general y seguimiento del proyecto."
+    ],
+    [
+      "2",
+      "Auditor",
+      "auditor@sgair08.local",
+      "Auditor",
+      "Revisión de evidencias, pruebas, auditoría y trazabilidad."
+    ],
+    [
+      "3",
+      "Seguridad",
+      "secu@sgair08.local",
+      "Seguridad",
+      "Seguimiento de riesgos, controles y validaciones de seguridad."
     ]
   ],
   "milestones": [

@@ -63,6 +63,7 @@ Portal web destinado a la gestión, planificación, seguimiento y documentación
 Sus principales funcionalidades son:
 
 - Panel de indicadores y avance del proyecto.
+- Consulta de participantes y roles de referencia reutilizados desde SGAIR-08 (sin crear cuentas ni autenticar usuarios).
 - Gestión de hitos, tareas, responsables y dependencias.
 - Contexto empresarial, problemática y alcance.
 - Gestión de requerimientos funcionales y no funcionales.
@@ -220,7 +221,7 @@ Por motivos de seguridad, el repositorio público no debe contener:
 - Archivos `.env` con secretos.
 - Evidencias que contengan información sensible.
 
-El inventario AWS del portal es documental y refleja la información incorporada al proyecto. No consulta en tiempo real la API de AWS ni utiliza credenciales en el navegador. El portal y la aplicación empresarial son sistemas independientes.
+El inventario AWS del portal es documental y refleja la información incorporada al proyecto. No consulta en tiempo real la API de AWS ni utiliza credenciales en el navegador. El portal y la aplicación empresarial son sistemas independientes. Los nombres, correos e identificadores de Administrador, Auditor y Seguridad se muestran únicamente como participantes de referencia; no se crean cuentas nuevas, no se almacenan contraseñas y no se realiza autenticación desde Cloudflare Pages.
 
 ## 11. Alcance académico
 
