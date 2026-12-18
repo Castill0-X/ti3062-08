@@ -14,34 +14,12 @@
     "publicUrl": "https://ti3062--08.pages.dev/"
   },
   "governance": {
-    "roles": "Administrador: administración de usuarios y acceso completo a los módulos. Seguridad: gestión de activos, riesgos, controles e incidentes, además de consulta de auditoría e informes. Auditor: acceso de consulta a los módulos operativos, auditoría e informes; sin permisos de modificación. Las restricciones se aplican en el servidor mediante comprobaciones de sesión y permisos, además de ocultar las acciones no autorizadas en la interfaz.",
+    "roles": "Administrador: acceso completo a los módulos y administración de usuarios. Seguridad: gestión de activos, riesgos, controles e incidentes, además de consulta de auditoría e informes; sin administración de usuarios. Auditor: acceso únicamente a Auditoría e Informes PDF, sin acceso al Dashboard ni a los módulos operativos. Las restricciones se aplican en el servidor mediante comprobaciones de sesión y permisos.",
     "policies": "Autenticación obligatoria para acceder a los módulos. Contraseñas almacenadas mediante hash bcrypt (password_hash/password_verify), no en texto plano. Regeneración del identificador de sesión al iniciar sesión. Cookies de sesión con HttpOnly y SameSite=Lax; Secure cuando se utiliza HTTPS. Principio de mínimo privilegio mediante permisos por rol. MySQL no debe exponerse públicamente y debe aceptar conexiones desde WEB-08 mediante el Security Group.",
     "continuity": "La base de datos se aloja en una instancia EC2 privada BD-08 y la aplicación web en WEB-08. La salida de BD-08 se realiza mediante WEB-08 como instancia NAT. Se debe mantener un respaldo periódico de la base de datos y del código fuente fuera de las instancias, y probar su restauración antes de considerar validado el procedimiento. La evidencia de respaldos y restauración debe adjuntarse cuando se ejecute la prueba.",
-    "residual": "Pendiente formalizar y adjuntar evidencia de respaldos y restauración, completar pruebas de edición/eliminación reflejadas en auditoría, verificar la publicación con el tipo de servicio y URL exactos exigidos por la pauta (Pages frente al Worker actualmente publicado), y revisar la gestión de secretos del repositorio. El portal de planificación conserva datos en el almacenamiento local del navegador; se debe exportar periódicamente el JSON para evitar pérdida de información."
+    "residual": "Pendiente adjuntar evidencia de respaldos y restauración, completar pruebas de edición/eliminación reflejadas en auditoría y revisar la gestión de secretos del repositorio. La publicación del portal de planificación se encuentra en Cloudflare Pages: https://ti3062--08.pages.dev/. El portal conserva datos en el almacenamiento local del navegador; se recomienda exportar periódicamente el JSON para evitar pérdida de información."
   },
-  "participants": [
-    [
-      "1",
-      "Administrador",
-      "admin@sgair08.local",
-      "Administrador",
-      "Administración general y seguimiento del proyecto."
-    ],
-    [
-      "2",
-      "Auditor",
-      "auditor@sgair08.local",
-      "Auditor",
-      "Revisión de evidencias, pruebas, auditoría y trazabilidad."
-    ],
-    [
-      "3",
-      "Seguridad",
-      "secu@sgair08.local",
-      "Seguridad",
-      "Seguimiento de riesgos, controles y validaciones de seguridad."
-    ]
-  ],
+  "participants": [],
   "milestones": [
     [
       "H-01",
@@ -256,7 +234,7 @@
       "Media",
       "Alto",
       "Aplicar matriz de permisos por rol y validar las operaciones desde cuentas de prueba.",
-      "Mitigado parcialmente; revisión visual y de acceso realizada"
+      "Mitigado; permisos por rol comprobados en AWS"
     ],
     [
       "R-04",
@@ -375,8 +353,8 @@
       "T-04",
       "Comprobar interfaz según rol",
       "Administrador ve Usuarios; Seguridad y Auditor no tienen acceso a Usuarios; Auditor no ve acciones CRUD",
-      "Se confirmó la interfaz de Administrador y se revisaron las restricciones de menú/acciones para los otros roles.",
-      "Parcial; falta prueba funcional completa de cada operación"
+      "Se comprobó en la aplicación AWS que Administrador dispone de acceso completo; Seguridad no administra Usuarios; Auditor accede únicamente a Auditoría e Informes PDF.",
+      "Aprobada"
     ],
     [
       "T-05",
@@ -389,22 +367,22 @@
       "T-06",
       "Revisar reglas de entrada de SG-BD-08",
       "SSH 22 y MySQL 3306 permitidos desde SG-WEB-08",
-      "Se observaron dos reglas con origen correspondiente al Security Group de WEB-08.",
+      "Se verificaron las dos reglas de entrada de SG-BD-08: TCP 22 (SSH) y TCP 3306 (MySQL), ambas con origen SG-WEB-08.",
       "Aprobada"
     ],
     [
       "T-07",
       "Revisar firewall UFW en BD-08",
       "Identificar estado del firewall local",
-      "UFW aparece inactivo; el filtrado de entrada se realiza mediante Security Groups de AWS.",
-      "Informativa; no se modificó"
+      "UFW aparece inactivo en BD-08. Se verificó que el filtrado de entrada se realiza mediante SG-BD-08, que permite SSH 22 y MySQL 3306 únicamente desde SG-WEB-08.",
+      "Aprobada"
     ],
     [
       "T-08",
       "Generar informe PDF desde el portal de gestión Cloudflare",
       "PDF descargable con los registros importados",
-      "Pendiente de ejecutar después de importar este JSON y revisar el documento.",
-      "Pendiente"
+      "Se importó correctamente el archivo proyecto-08.json y se recuperaron registros eliminados. Se generó y descargó el informe PDF con los registros importados.",
+      "Aprobada"
     ]
   ],
   "evidences": [],
@@ -543,7 +521,7 @@
       "Entrega",
       "Media",
       "Confirmar URL pages.dev y probar persistencia/importación/exportación.",
-      "En progreso"
+      "Verificado; portal Pages publicado e importación JSON comprobada"
     ]
   ],
   "traceability": [
