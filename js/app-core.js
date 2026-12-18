@@ -12,7 +12,39 @@ $('#nav').innerHTML=groups.map(([g,items])=>`<div class="nav-group">${g}</div>`+
 function save(){localStorage.setItem(KEY,JSON.stringify(d));$('#save-status').textContent='Guardado local · '+new Date().toLocaleTimeString('es-CL')}
 function download(name,content,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 function exportJSON(){download('proyecto-08.json',JSON.stringify(d,null,2),'application/json')}
-function importFile(file){const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.project||!Array.isArray(x.requirements))throw 0;d=x;save();go('home');alert('JSON importado correctamente')}catch(e){alert('El archivo JSON no corresponde al formato SGAIR-08')}};r.readAsText(file)}
+function normalizeImport(raw){
+ const x=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:null;
+ if(!x)throw new Error('El contenido no es un objeto JSON.');
+ const source=(x.data&&typeof x.data==='object'&&!Array.isArray(x.data))?x.data:x;
+ if(!source.project||typeof source.project!=='object'||Array.isArray(source.project))throw new Error('Falta la sección project.');
+ if(!Array.isArray(source.requirements))throw new Error('La sección requirements debe ser una lista.');
+ const keys=['participants','milestones','tasks','requirements','cloud','risks','controls','tests','evidences','logbook','cia','topology','awsInventory','findings','traceability'];
+ const normalized={...source};
+ for(const key of keys){
+   if(normalized[key]===undefined)normalized[key]=[];
+   if(!Array.isArray(normalized[key]))throw new Error('La sección '+key+' debe ser una lista.');
+ }
+ for(const key of ['milestones','tasks','requirements','risks','controls','tests','cia','topology','awsInventory','findings','traceability','participants']){
+   if(normalized[key].some(row=>!Array.isArray(row)))throw new Error('Hay registros con formato incorrecto en '+key+'.');
+ }
+ normalized.governance=normalized.governance&&typeof normalized.governance==='object'?normalized.governance:{};
+ normalized.meta={...(normalized.meta||{}),schemaVersion:'1.0.0',projectId:'SGAIR-08',updatedAt:new Date().toISOString().slice(0,10)};
+ normalized.project={...normalized.project,publicUrl:'https://ti3062--08.pages.dev/'};
+ return normalized;
+}
+function importFile(file){
+ const r=new FileReader();
+ r.onload=()=>{try{
+   const parsed=JSON.parse(r.result);
+   const imported=normalizeImport(parsed);
+   const previous=d;
+   d=imported;
+   try{save();go('home')}catch(err){d=previous;throw err}
+   alert('JSON importado correctamente. Se conservaron los registros y la URL del proyecto quedó actualizada a Cloudflare Pages.');
+ }catch(e){console.error('Error al importar SGAIR-08:',e);alert('No se pudo importar el JSON: '+(e.message||'formato no reconocido')+' No se reemplazaron los datos actuales.')}};
+ r.onerror=()=>alert('No se pudo leer el archivo seleccionado.');
+ r.readAsText(file);
+}
 const defs={
 milestones:['ID','Hito','Descripción','Estado','Inicio','Término'],tasks:['ID','Hito','Tarea','Responsable','Área','Inicio','Término','Dependencias','Estado','Evidencia'],requirements:['ID','Requerimiento','Tipo','Prioridad','Criterio de aceptación','Estado','Control NIST','Evidencia / prueba'],cloud:['Criterio','AWS','Azure','Evaluación'],controls:['Código','Nombre','Familia','Descripción','Capa','Referencia','Evidencia','Estado','Limitación'],topology:['Componente','Dirección / segmento','Función','Estado'],awsInventory:['Tipo','Identificador','Dirección / detalle','Zona / VPC','Estado'],logbook:['Fecha','Área','Actividad','Evidencia / referencia','Estado'],tests:['ID','Prueba','Procedimiento / esperado','Resultado / evidencia','Estado'],risks:['ID','Riesgo','Probabilidad','Impacto','Tratamiento','Estado'],findings:['ID','Hallazgo','Área','Prioridad','Acción recomendada','Estado'],cia:['Dimensión','Medidas aplicadas','Estado','Evidencia requerida'],traceability:['Requerimiento','Descripción','Control NIST','Prueba','Evidencia / resultado'],participants:['ID','Nombre','Rol','Responsabilidad']};
 const statusChoices=['Pendiente','En progreso','Completado','Aprobada','Parcial','Abierto','Cerrado','Bloqueado','Mitigado','Configurada','Revisado','Dato documentado','Informativa'];

@@ -11,7 +11,7 @@
     "owner": "Equipo de proyecto",
     "objective": "Diseñar, implementar y documentar una solución para gestionar activos de información, riesgos, controles e incidentes de seguridad, incorporando control de acceso por roles, auditoría y una infraestructura segmentada en AWS.",
     "scope": "La solución operativa SGAIR-08 se encuentra desplegada en AWS sobre WEB-08 (Ubuntu, Apache y PHP) y BD-08 (MySQL en subred privada). La infraestructura utiliza VPC-08 10.8.0.0/16, subred pública 10.8.1.0/24 y subred privada 10.8.2.0/24. El servidor web accede a MySQL por la IP privada 10.8.2.87. La aplicación contempla dashboard, activos, riesgos, controles, incidentes, usuarios, auditoría e informes PDF. El portal Cloudflare es una herramienta separada para documentar planificación, requerimientos, riesgos, controles, pruebas y evidencias; no reemplaza la aplicación PHP.",
-    "publicUrl": "https://ti3062-08.eduardo-castillo36.workers.dev"
+    "publicUrl": "https://ti3062--08.pages.dev/"
   },
   "governance": {
     "roles": "Administrador: administración de usuarios y acceso completo a los módulos. Seguridad: gestión de activos, riesgos, controles e incidentes, además de consulta de auditoría e informes. Auditor: acceso de consulta a los módulos operativos, auditoría e informes; sin permisos de modificación. Las restricciones se aplican en el servidor mediante comprobaciones de sesión y permisos, además de ocultar las acciones no autorizadas en la interfaz.",
